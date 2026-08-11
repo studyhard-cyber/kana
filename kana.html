@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 平假名學習樂園</title>
+    <style>
+        /* 全局重置與字體 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', 'Noto Sans TC', cursive, sans-serif;
+            background: linear-gradient(145deg, #fdf8ed 0%, #fff6e5 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(4px);
+            border-radius: 60px 60px 40px 40px;
+            padding: 30px 30px 40px;
+            box-shadow: 0 20px 60px rgba(255, 180, 100, 0.20), 0 8px 24px rgba(0, 0, 0, 0.06);
+            border: 2px solid rgba(255, 215, 175, 0.4);
+        }
+
+        /* 標題區 */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #f57c5a;
+            text-shadow: 3px 3px 0 #ffdbb5, 6px 6px 0 rgba(255, 200, 150, 0.3);
+            letter-spacing: 2px;
+            display: inline-block;
+            padding: 0 20px;
+            background: linear-gradient(135deg, #fff3e6, #ffffff);
+            border-radius: 80px;
+            box-shadow: 0 4px 12px rgba(255, 150, 80, 0.15);
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            color: #b47a5a;
+            margin-top: 8px;
+            background: rgba(255, 225, 200, 0.5);
+            display: inline-block;
+            padding: 4px 24px;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .header .subtitle span {
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        /* 假名網格 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin: 16px 0 30px;
+        }
+
+        /* 卡片樣式 */
+        .kana-card {
+            position: relative;
+            aspect-ratio: 1 / 1.15;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.25s ease;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            background: #fff8f0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .kana-card .kana {
+            font-size: 2.9rem;
+            font-weight: 700;
+            color: #2d1f14;
+            line-height: 1;
+            transition: transform 0.2s ease;
+            font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic Pro', 'Yu Gothic', sans-serif;
+        }
+
+        .kana-card .info {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(12px) scale(0.92);
+            transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            padding: 0 6px;
+        }
+
+        .kana-card .info .romaji {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #c0392b;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            padding: 2px 10px;
+            border-radius: 30px;
+            display: inline-block;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .kana-card .info .word {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #5a3f2f;
+            margin-top: 4px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(4px);
+            padding: 2px 10px;
+            border-radius: 30px;
+            display: inline-block;
+            line-height: 1.4;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .kana-card .info .word .emoji {
+            font-size: 1rem;
+            margin-left: 4px;
+        }
+
+        /* Hover 狀態 (桌面) */
+        .kana-card:hover {
+            transform: translateY(-8px) scale(1.04);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.10), 0 6px 16px rgba(0, 0, 0, 0.05);
+            z-index: 10;
+            border-color: rgba(255, 200, 150, 0.6);
+        }
+
+        .kana-card:hover .kana {
+            transform: translateY(-14px) scale(0.92);
+        }
+
+        .kana-card:hover .info {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* 點擊啟動狀態 (觸控 / 備用) */
+        .kana-card.active {
+            transform: translateY(-8px) scale(1.04);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.10), 0 6px 16px rgba(0, 0, 0, 0.05);
+            z-index: 10;
+            border-color: rgba(255, 200, 150, 0.6);
+        }
+
+        .kana-card.active .kana {
+            transform: translateY(-14px) scale(0.92);
+        }
+
+        .kana-card.active .info {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* 卡片顏色主題 (每行不同色) */
+        .row-0 .kana-card {
+            background: linear-gradient(145deg, #ffe8e0, #ffdad0);
+        }
+        .row-1 .kana-card {
+            background: linear-gradient(145deg, #ffedd5, #ffddb0);
+        }
+        .row-2 .kana-card {
+            background: linear-gradient(145deg, #fef3d0, #fde8b5);
+        }
+        .row-3 .kana-card {
+            background: linear-gradient(145deg, #e6f0d8, #d4e8c0);
+        }
+        .row-4 .kana-card {
+            background: linear-gradient(145deg, #d8ecf0, #c0e0e8);
+        }
+        .row-5 .kana-card {
+            background: linear-gradient(145deg, #dce4f5, #c8d4ed);
+        }
+        .row-6 .kana-card {
+            background: linear-gradient(145deg, #ede0f5, #e0d0ed);
+        }
+        .row-7 .kana-card {
+            background: linear-gradient(145deg, #fce4ec, #f8d0dc);
+        }
+        .row-8 .kana-card {
+            background: linear-gradient(145deg, #ffedd5, #ffddb0);
+        }
+        .row-9 .kana-card {
+            background: linear-gradient(145deg, #fef3d0, #fde8b5);
+        }
+
+        /* 特殊行 (や行, わ行) 補齊佔位 */
+        .grid .placeholder {
+            visibility: hidden;
+            pointer-events: none;
+            aspect-ratio: 1 / 1.15;
+        }
+
+        /* 隨機挑戰區 */
+        .game-section {
+            margin-top: 10px;
+            padding: 24px 20px 28px;
+            background: linear-gradient(145deg, #fff5eb, #ffede0);
+            border-radius: 48px;
+            border: 2px solid rgba(255, 210, 170, 0.3);
+            box-shadow: inset 0 2px 12px rgba(255, 200, 150, 0.15);
+            text-align: center;
+        }
+
+        .game-section .game-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #d4835a;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .game-section .game-title span {
+            background: rgba(255, 215, 175, 0.3);
+            padding: 0 12px;
+            border-radius: 40px;
+        }
+
+        .game-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .game-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .game-kana-box {
+            width: 120px;
+            height: 130px;
+            background: white;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.2rem;
+            font-weight: 700;
+            color: #2d1f14;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.03);
+            border: 3px solid rgba(255, 200, 150, 0.3);
+            transition: transform 0.3s ease;
+            font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic Pro', 'Yu Gothic', sans-serif;
+        }
+
+        .game-kana-box.pop {
+            animation: popAnim 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popAnim {
+            0% {
+                transform: scale(0.7);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .game-info-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            min-width: 120px;
+            text-align: left;
+        }
+
+        .game-info-box .label {
+            font-size: 0.85rem;
+            color: #b07a5a;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .game-info-box .value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #c0392b;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 2px 16px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        .game-info-box .value-word {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #5a3f2f;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 2px 16px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        .game-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 4px;
+        }
+
+        .game-btn {
+            padding: 12px 32px;
+            border: none;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            font-family: inherit;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .game-btn:active {
+            transform: scale(0.94);
+        }
+
+        .game-btn.next {
+            background: linear-gradient(145deg, #f5a97a, #e8895a);
+        }
+        .game-btn.next:hover {
+            box-shadow: 0 8px 24px rgba(232, 137, 90, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .game-btn.speak {
+            background: linear-gradient(145deg, #7ab8d4, #5a9ab8);
+        }
+        .game-btn.speak:hover {
+            box-shadow: 0 8px 24px rgba(90, 154, 184, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .game-btn.reveal {
+            background: linear-gradient(145deg, #b8a0d4, #9a82b8);
+        }
+        .game-btn.reveal:hover {
+            box-shadow: 0 8px 24px rgba(154, 130, 184, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .game-btn.reset {
+            background: linear-gradient(145deg, #d4b08a, #c09870);
+        }
+        .game-btn.reset:hover {
+            box-shadow: 0 8px 24px rgba(192, 152, 112, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .game-status {
+            font-size: 0.95rem;
+            color: #8a6a5a;
+            margin-top: 6px;
+            min-height: 1.6rem;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 4px 20px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        /* 響應式 */
+        @media (max-width: 700px) {
+            .container {
+                padding: 16px 14px 28px;
+                border-radius: 40px 40px 28px 28px;
+            }
+
+            .header h1 {
+                font-size: 2.0rem;
+                padding: 0 16px;
+            }
+
+            .header .subtitle {
+                font-size: 0.95rem;
+                padding: 2px 16px;
+            }
+
+            .grid {
+                gap: 8px;
+            }
+
+            .kana-card .kana {
+                font-size: 2.2rem;
+            }
+
+            .kana-card .info .romaji {
+                font-size: 0.85rem;
+                padding: 1px 8px;
+            }
+
+            .kana-card .info .word {
+                font-size: 0.65rem;
+                padding: 1px 8px;
+            }
+
+            .kana-card:hover {
+                transform: translateY(-4px) scale(1.02);
+            }
+
+            .kana-card:hover .kana {
+                transform: translateY(-10px) scale(0.92);
+            }
+
+            .game-kana-box {
+                width: 90px;
+                height: 100px;
+                font-size: 3.2rem;
+            }
+
+            .game-info-box .value {
+                font-size: 1.2rem;
+            }
+
+            .game-info-box .value-word {
+                font-size: 0.95rem;
+            }
+
+            .game-btn {
+                padding: 10px 22px;
+                font-size: 0.95rem;
+            }
+
+            .game-section {
+                padding: 18px 12px 22px;
+            }
+
+            .game-display {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .grid {
+                gap: 6px;
+            }
+
+            .kana-card {
+                border-radius: 18px;
+            }
+
+            .kana-card .kana {
+                font-size: 1.7rem;
+            }
+
+            .kana-card .info .romaji {
+                font-size: 0.7rem;
+                padding: 0 6px;
+            }
+
+            .kana-card .info .word {
+                font-size: 0.55rem;
+                padding: 0 6px;
+            }
+
+            .kana-card .info {
+                bottom: 6px;
+            }
+
+            .header h1 {
+                font-size: 1.6rem;
+            }
+
+            .game-kana-box {
+                width: 72px;
+                height: 82px;
+                font-size: 2.6rem;
+                border-radius: 28px;
+            }
+
+            .game-info-box .value {
+                font-size: 1.0rem;
+            }
+
+            .game-info-box .value-word {
+                font-size: 0.8rem;
+            }
+
+            .game-btn {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+
+            .game-section .game-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* 桌面大螢幕微調 */
+        @media (min-width: 900px) {
+            .kana-card .kana {
+                font-size: 3.4rem;
+            }
+
+            .kana-card .info .romaji {
+                font-size: 1.3rem;
+            }
+
+            .kana-card .info .word {
+                font-size: 0.95rem;
+            }
+
+            .grid {
+                gap: 16px;
+            }
+        }
+
+        /* 捲動條美化 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdf0e6;
+            border-radius: 20px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f5c8a8;
+            border-radius: 20px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e8b08a;
+        }
+
+        /* 頁尾 */
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 0.8rem;
+            color: #c8aa92;
+            letter-spacing: 0.3px;
+            opacity: 0.7;
+        }
+
+        .footer span {
+            display: inline-block;
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 標題 -->
+        <div class="header">
+            <h1>🌸 平假名學習樂園</h1>
+            <div class="subtitle">
+                <span>🖱️ 移到假名上 → 看讀音 &amp; 單字 &nbsp;|&nbsp; 👆 點擊可發音</span>
+            </div>
+        </div>
+
+        <!-- 假名網格 -->
+        <div class="grid" id="kanaGrid"></div>
+
+        <!-- 隨機挑戰遊戲 -->
+        <div class="game-section">
+            <div class="game-title">
+                🎯 <span>隨機挑戰</span> 🎯
+            </div>
+            <div class="game-area">
+                <div class="game-display">
+                    <div class="game-kana-box" id="gameKana">?</div>
+                    <div class="game-info-box">
+                        <div class="label">🔊 讀音</div>
+                        <div class="value" id="gameRomaji">—</div>
+                        <div class="label">📖 單字</div>
+                        <div class="value-word" id="gameWord">—</div>
+                    </div>
+                </div>
+                <div class="game-buttons">
+                    <button class="game-btn next" id="gameNext">🎲 下一個</button>
+                    <button class="game-btn speak" id="gameSpeak">🔊 發音</button>
+                    <button class="game-btn reveal" id="gameReveal">👀 顯示答案</button>
+                    <button class="game-btn reset" id="gameReset">🔄 重新開始</button>
+                </div>
+                <div class="game-status" id="gameStatus">💡 點擊「下一個」開始挑戰！</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span>🧸 給 7 歲小朋友的平假名樂園 · 快樂學日文</span>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. 所有平假名資料 (46個基本清音)
+        // ============================================================
+        const kanaData = [
+            // あ行 (row 0)
+            { kana: 'あ', romaji: 'a', word: 'あい (愛)', emoji: '❤️', meaning: '愛' },
+            { kana: 'い', romaji: 'i', word: 'いぬ (犬)', emoji: '🐕', meaning: '狗' },
+            { kana: 'う', romaji: 'u', word: 'うみ (海)', emoji: '🌊', meaning: '海' },
+            { kana: 'え', romaji: 'e', word: 'えき (駅)', emoji: '🚉', meaning: '車站' },
+            { kana: 'お', romaji: 'o', word: 'おかし (お菓子)', emoji: '🍭', meaning: '點心' },
+            // か行 (row 1)
+            { kana: 'か', romaji: 'ka', word: 'かさ (傘)', emoji: '☂️', meaning: '傘' },
+            { kana: 'き', romaji: 'ki', word: 'きのこ (茸)', emoji: '🍄', meaning: '蘑菇' },
+            { kana: 'く', romaji: 'ku', word: 'くも (雲)', emoji: '☁️', meaning: '雲' },
+            { kana: 'け', romaji: 'ke', word: 'けしごむ (消しゴム)', emoji: '🧹', meaning: '橡皮擦' },
+            { kana: 'こ', romaji: 'ko', word: 'こども (子供)', emoji: '🧒', meaning: '小孩' },
+            // さ行 (row 2)
+            { kana: 'さ', romaji: 'sa', word: 'さかな (魚)', emoji: '🐟', meaning: '魚' },
+            { kana: 'し', romaji: 'shi', word: 'しろ (白)', emoji: '⬜', meaning: '白色' },
+            { kana: 'す', romaji: 'su', word: 'すし (寿司)', emoji: '🍣', meaning: '壽司' },
+            { kana: 'せ', romaji: 'se', word: 'せんぷうき (扇風機)', emoji: '🌀', meaning: '電風扇' },
+            { kana: 'そ', romaji: 'so', word: 'そら (空)', emoji: '🌤️', meaning: '天空' },
+            // た行 (row 3)
+            { kana: 'た', romaji: 'ta', word: 'たこ (蛸)', emoji: '🐙', meaning: '章魚' },
+            { kana: 'ち', romaji: 'chi', word: 'ちず (地図)', emoji: '🗺️', meaning: '地圖' },
+            { kana: 'つ', romaji: 'tsu', word: 'つき (月)', emoji: '🌙', meaning: '月亮' },
+            { kana: 'て', romaji: 'te', word: 'てがみ (手紙)', emoji: '✉️', meaning: '信' },
+            { kana: 'と', romaji: 'to', word: 'とり (鳥)', emoji: '🐦', meaning: '鳥' },
+            // な行 (row 4)
+            { kana: 'な', romaji: 'na', word: 'なつ (夏)', emoji: '🌻', meaning: '夏天' },
+            { kana: 'に', romaji: 'ni', word: 'にわ (庭)', emoji: '🌳', meaning: '庭院' },
+            { kana: 'ぬ', romaji: 'nu', word: 'ぬいぐるみ (縫い包み)', emoji: '🧸', meaning: '布偶' },
+            { kana: 'ね', romaji: 'ne', word: 'ねこ (猫)', emoji: '🐱', meaning: '貓' },
+            { kana: 'の', romaji: 'no', word: 'のり (海苔)', emoji: '🍙', meaning: '海苔' },
+            // は行 (row 5)
+            { kana: 'は', romaji: 'ha', word: 'はな (花)', emoji: '🌸', meaning: '花' },
+            { kana: 'ひ', romaji: 'hi', word: 'ひかり (光)', emoji: '✨', meaning: '光' },
+            { kana: 'ふ', romaji: 'fu', word: 'ふね (船)', emoji: '⛵', meaning: '船' },
+            { kana: 'へ', romaji: 'he', word: 'へや (部屋)', emoji: '🏠', meaning: '房間' },
+            { kana: 'ほ', romaji: 'ho', word: 'ほし (星)', emoji: '⭐', meaning: '星星' },
+            // ま行 (row 6)
+            { kana: 'ま', romaji: 'ma', word: 'まど (窓)', emoji: '🪟', meaning: '窗戶' },
+            { kana: 'み', romaji: 'mi', word: 'みず (水)', emoji: '💧', meaning: '水' },
+            { kana: 'む', romaji: 'mu', word: 'むし (虫)', emoji: '🐛', meaning: '蟲' },
+            { kana: 'め', romaji: 'me', word: 'めがね (眼鏡)', emoji: '👓', meaning: '眼鏡' },
+            { kana: 'も', romaji: 'mo', word: 'もり (森)', emoji: '🌲', meaning: '森林' },
+            // や行 (row 7) 只有3個
+            { kana: 'や', romaji: 'ya', word: 'やま (山)', emoji: '🗻', meaning: '山' },
+            { kana: 'ゆ', romaji: 'yu', word: 'ゆき (雪)', emoji: '❄️', meaning: '雪' },
+            { kana: 'よ', romaji: 'yo', word: 'よる (夜)', emoji: '🌃', meaning: '夜晚' },
+            // ら行 (row 8)
+            { kana: 'ら', romaji: 'ra', word: 'らくだ (駱駝)', emoji: '🐫', meaning: '駱駝' },
+            { kana: 'り', romaji: 'ri', word: 'りんご (林檎)', emoji: '🍎', meaning: '蘋果' },
+            { kana: 'る', romaji: 'ru', word: 'るす (留守)', emoji: '🏠', meaning: '不在家' },
+            { kana: 'れ', romaji: 're', word: 'れいぞうこ (冷蔵庫)', emoji: '🧊', meaning: '冰箱' },
+            { kana: 'ろ', romaji: 'ro', word: 'ろく (六)', emoji: '6️⃣', meaning: '六' },
+            // わ行 (row 9) 只有3個
+            { kana: 'わ', romaji: 'wa', word: 'わに (鰐)', emoji: '🐊', meaning: '鱷魚' },
+            { kana: 'を', romaji: 'o', word: 'を (助詞)', emoji: '🔹', meaning: '助詞 (o)' },
+            { kana: 'ん', romaji: 'n', word: 'ん (鼻音)', emoji: '🌬️', meaning: '鼻音' },
+        ];
+
+        // 每行起始索引 (用於分組顏色)
+        const rowStarts = [0, 5, 10, 15, 20, 25, 30, 35, 38, 43];
+
+        // ============================================================
+        // 2. 渲染假名網格
+        // ============================================================
+        const grid = document.getElementById('kanaGrid');
+
+        function renderGrid() {
+            let html = '';
+            let total = kanaData.length;
+            // 我們要湊成5的倍數，方便grid排列
+            // 但我們用grid自動排列，每行5列，不足的用placeholder補
+            // 但更方便：直接每行放5個，用flex wrap，但grid更整齊
+            // 我們用grid，每一行最多5個，不足的用空div佔位
+            // 但因為我們要按行分顏色，需要知道每行哪些卡片
+
+            let rowIndex = 0;
+            for (let i = 0; i < total; i++) {
+                // 計算目前是哪一行 (0-based)
+                // 每5個一組
+                let row = Math.floor(i / 5);
+                // 但や行和わ行只有3個，會導致後面的行索引錯位
+                // 所以我們用自定義的row分組
+                let customRow = 0;
+                for (let r = 0; r < rowStarts.length; r++) {
+                    if (i >= rowStarts[r]) {
+                        customRow = r;
+                    }
+                }
+                // 但這樣や行和わ行的卡片會在同一行內只有3個，後2個位置空著
+                // 我們用grid，每行5列，不足的留空
+
+                const item = kanaData[i];
+                const emojiStr = item.emoji || '';
+                const meaningStr = item.meaning ? ` ${item.meaning}` : '';
+
+                html += `
+                            <div class="kana-card row-${customRow}" data-index="${i}" data-kana="${item.kana}" data-romaji="${item.romaji}" data-word="${item.word}" data-emoji="${emojiStr}" data-meaning="${meaningStr}">
+                                <span class="kana">${item.kana}</span>
+                                <div class="info">
+                                    <div class="romaji">${item.romaji}</div>
+                                    <div class="word">${item.word} <span class="emoji">${emojiStr}</span></div>
+                                </div>
+                            </div>
+                        `;
+            }
+
+            // 補齊最後一行到5個 (如果最後一行不足5個)
+            const lastRowCount = total % 5;
+            if (lastRowCount > 0) {
+                const remain = 5 - lastRowCount;
+                for (let i = 0; i < remain; i++) {
+                    html += `<div class="placeholder"></div>`;
+                }
+            }
+
+            grid.innerHTML = html;
+
+            // 綁定點擊事件 (發音 + 觸控切換)
+            document.querySelectorAll('.kana-card').forEach(card => {
+                // 點擊發音 (使用Web Speech API)
+                card.addEventListener('click', function(e) {
+                    const kana = this.dataset.kana;
+                    speakKana(kana);
+
+                    // 觸控設備: 切換 active 類別 (顯示/隱藏 info)
+                    // 但若同時有hover，在觸控設備上hover不會觸發，所以用active來模擬
+                    // 我們在觸控設備上用click切換active
+                    // 在桌面設備上，hover已經足夠，但click會觸發active，可能干擾
+                    // 所以：檢測是否為觸控設備
+                    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+                        // 觸控設備: 切換active
+                        this.classList.toggle('active');
+                        // 如果有其他active，可以關閉 (可選)
+                        // 但為了簡單，只切換當前
+                    } else {
+                        // 桌面: 點擊也切換active，但hover會覆蓋
+                        // 但我們希望桌面點擊也能顯示資訊 (輔助)
+                        // 但hover已經會顯示，所以點擊時我們可以切換一個額外的狀態
+                        // 但為了不干擾hover，我們不做toggle，只發音
+                        // 但也可以做一個短暫的閃爍效果
+                        this.style.transition = 'transform 0.1s ease';
+                        this.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            this.style.transform = '';
+                        }, 100);
+                    }
+                });
+
+                // 在觸控設備上，點擊卡片時阻止冒泡，避免干擾
+                // 另外，在觸控設備上，我們希望點擊其他地方可以關閉active
+            });
+
+            // 觸控設備: 點擊頁面其他區域關閉所有active
+            if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+                document.addEventListener('click', function(e) {
+                    if (!e.target.closest('.kana-card')) {
+                        document.querySelectorAll('.kana-card.active').forEach(c => c.classList.remove('active'));
+                    }
+                });
+            }
+        }
+
+        // ============================================================
+        // 3. 語音合成 (發音)
+        // ============================================================
+        function speakKana(text) {
+            if (!window.speechSynthesis) {
+                console.warn('瀏覽器不支援語音合成');
+                return;
+            }
+            // 取消任何正在播放的語音
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ja-JP';
+            utterance.rate = 0.9;
+            utterance.pitch = 1.0;
+            utterance.volume = 1.0;
+
+            // 嘗試選擇日語語音
+            const voices = window.speechSynthesis.getVoices();
+            const jaVoice = voices.find(v => v.lang.startsWith('ja'));
+            if (jaVoice) {
+                utterance.voice = jaVoice;
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // 預加載語音 (某些瀏覽器需要)
+        if (window.speechSynthesis) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        // ============================================================
+        // 4. 隨機挑戰遊戲
+        // ============================================================
+        let gameIndex = -1;
+        let gameRevealed = false;
+        let gameUsedIndices = [];
+
+        const gameKanaEl = document.getElementById('gameKana');
+        const gameRomajiEl = document.getElementById('gameRomaji');
+        const gameWordEl = document.getElementById('gameWord');
+        const gameStatusEl = document.getElementById('gameStatus');
+
+        function getRandomKana() {
+            // 如果所有假名都已用過，重置
+            if (gameUsedIndices.length >= kanaData.length) {
+                gameUsedIndices = [];
+                gameStatusEl.textContent = '🎉 全部複習完畢！重新開始～';
+            }
+
+            // 找出尚未使用的索引
+            const available = [];
+            for (let i = 0; i < kanaData.length; i++) {
+                if (!gameUsedIndices.includes(i)) {
+                    available.push(i);
+                }
+            }
+
+            if (available.length === 0) {
+                gameUsedIndices = [];
+                return getRandomKana();
+            }
+
+            const randIdx = available[Math.floor(Math.random() * available.length)];
+            gameUsedIndices.push(randIdx);
+            return randIdx;
+        }
+
+        function updateGameDisplay(index, reveal = false) {
+            const data = kanaData[index];
+            gameKanaEl.textContent = data.kana;
+            gameKanaEl.classList.remove('pop');
+            // 觸發 reflow 以重啟動畫
+            void gameKanaEl.offsetWidth;
+            gameKanaEl.classList.add('pop');
+
+            if (reveal) {
+                gameRomajiEl.textContent = data.romaji;
+                gameWordEl.textContent = `${data.word} ${data.emoji || ''}`;
+                gameStatusEl.textContent = `✅ 答對囉！「${data.kana}」讀作「${data.romaji}」`;
+                gameRevealed = true;
+            } else {
+                gameRomajiEl.textContent = '❓';
+                gameWordEl.textContent = '❓';
+                gameStatusEl.textContent = `👀 想想看，這個假名怎麼讀？點「顯示答案」或「發音」！`;
+                gameRevealed = false;
+            }
+        }
+
+        function nextChallenge() {
+            const idx = getRandomKana();
+            gameIndex = idx;
+            updateGameDisplay(idx, false);
+        }
+
+        function revealAnswer() {
+            if (gameIndex === -1) {
+                gameStatusEl.textContent = '💡 先點「下一個」開始挑戰吧！';
+                return;
+            }
+            const data = kanaData[gameIndex];
+            gameRomajiEl.textContent = data.romaji;
+            gameWordEl.textContent = `${data.word} ${data.emoji || ''}`;
+            gameRevealed = true;
+            gameStatusEl.textContent = `📖 「${data.kana}」 讀作 「${data.romaji}」 · ${data.word}`;
+        }
+
+        function speakGameKana() {
+            if (gameIndex === -1) {
+                gameStatusEl.textContent = '💡 先選一個假名再發音吧！';
+                return;
+            }
+            const data = kanaData[gameIndex];
+            speakKana(data.kana);
+            // 如果尚未顯示答案，自動顯示
+            if (!gameRevealed) {
+                revealAnswer();
+            }
+            gameStatusEl.textContent = `🔊 發音中：「${data.kana}」`;
+        }
+
+        function resetGame() {
+            gameUsedIndices = [];
+            gameIndex = -1;
+            gameKanaEl.textContent = '?';
+            gameRomajiEl.textContent = '—';
+            gameWordEl.textContent = '—';
+            gameRevealed = false;
+            gameStatusEl.textContent = '🔄 已重設！點「下一個」開始挑戰～';
+            gameKanaEl.classList.remove('pop');
+        }
+
+        // ============================================================
+        // 5. 初始化與事件綁定
+        // ============================================================
+        renderGrid();
+
+        // 遊戲按鈕
+        document.getElementById('gameNext').addEventListener('click', nextChallenge);
+        document.getElementById('gameReveal').addEventListener('click', revealAnswer);
+        document.getElementById('gameSpeak').addEventListener('click', speakGameKana);
+        document.getElementById('gameReset').addEventListener('click', resetGame);
+
+        // 鍵盤快捷鍵 (方便大人陪同操作)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                if (document.activeElement?.tagName !== 'BUTTON') {
+                    e.preventDefault();
+                    nextChallenge();
+                }
+            }
+            if (e.key === 'r' || e.key === 'R') {
+                revealAnswer();
+            }
+            if (e.key === 's' || e.key === 'S') {
+                speakGameKana();
+            }
+        });
+
+        // 初始化遊戲狀態
+        resetGame();
+
+        // 控制台小提示
+        console.log('🌸 平假名學習樂園已啟動！');
+        console.log('🎮 快捷鍵: Enter=下一個, R=顯示答案, S=發音');
+
+        // 給卡片增加一個小小的「發音」提示 (在卡片上點擊)
+        // 已經在click事件中處理了
+
+        // 如果瀏覽器支援語音，在頁面載入完成後預熱
+        if (window.speechSynthesis) {
+            // 預熱語音
+            setTimeout(() => {
+                window.speechSynthesis.getVoices();
+            }, 100);
+        }
+
+        // 做一個小彩蛋：點擊標題播放歡呼聲？
+        // 但保持簡單，不加了
+
+        console.log('🌟 歡迎使用！讓小朋友快樂學平假名～');
+    </script>
+
+</body>
+</html>
